@@ -1,0 +1,16 @@
+Two way data binding?
+      user types
+         | 
+      Input box 
+         | 
+      On change
+        |
+      React state
+        |
+      value
+        |
+      Input box updated 
+
+    Data moves
+    input -->state 
+    state -->input two way data binding

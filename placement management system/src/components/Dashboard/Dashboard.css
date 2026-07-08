@@ -1,0 +1,70 @@
+.dashboard-layout {
+    display: flex;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar {
+    width: 180px;
+    padding: 20px 15px;
+    border-right: 1px solid #ccc;
+}
+
+.brand {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar a {
+    color: #000;
+    text-decoration: none;
+    padding: 6px 0;
+}
+
+.main-content {
+    flex: 1;
+    padding: 24px;
+}
+
+.main-content h1 {
+    margin-bottom: 20px;
+}
+
+.card {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.card h2 {
+    margin: 0 0 6px;
+}
+
+.card p {
+    margin: 6px 0 0;
+}
+
+.card button {
+    border: 1px solid #ccc;
+    background: transparent;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+    }
+}
