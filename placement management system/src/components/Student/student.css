@@ -1,0 +1,109 @@
+.student-card {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.student-card h2 {
+  margin-top: 0;
+  color: #2c3e50;
+  text-align: center;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.student-info p {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.student-table-wrapper {
+  overflow-x: auto;
+  margin-top: 14px;
+}
+
+.student-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #e5e7eb;
+}
+
+.student-table th,
+.student-table td {
+  border-bottom: 1px solid #e5e7eb;
+  padding: 12px 14px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.student-table th {
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+}
+
+.student-table tr:nth-child(even) {
+  background: #f8fafc;
+}
+
+.student-table tr:hover {
+  background: #dbeafe;
+  cursor: pointer;
+}
+
+.student-table-cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.student-view-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #0f766e;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.student-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.student-form input {
+  flex: 1 1 140px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.student-form button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}

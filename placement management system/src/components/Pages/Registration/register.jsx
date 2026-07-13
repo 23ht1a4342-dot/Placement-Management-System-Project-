@@ -1,7 +1,10 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import Student from "../../Student/student";
 import "./register.css";
 
-function Register() {
+function Register({ students, onAddStudent, onSwitchToLogin }) {
+    const navigate = useNavigate();
     const [studentName, setStudentName] = useState("");
     const [studentEmail, setStudentEmail] = useState("");
     const [studentPhone, setStudentPhone] = useState("");
@@ -10,6 +13,8 @@ function Register() {
     const [studentPassword, setStudentPassword] = useState("");
     const [studentConfirmPassword, setStudentConfirmPassword] = useState("");
     const [statusMessage, setStatusMessage] = useState("");
+
+    const [selectedStudent, setSelectedStudent] = useState(null);
 
     function handleSubmit(event) {
         event.preventDefault();
@@ -29,7 +34,7 @@ function Register() {
             setStatusMessage(message);
             return;
         }
-
+        
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail)) {
             const message = "Please enter a valid email address.";
             alert(message);
@@ -51,17 +56,17 @@ function Register() {
             return;
         }
         const newStudent = {
-            name: studentName,
-            email: studentEmail,
-            phone: studentPhone,
-            branch: studentBranch,
-            cgpa: CGPA,
+            id: Date.now(),
+            name: studentName.trim(),
+            email: studentEmail.trim(),
+            phone: studentPhone.trim(),
+            branch: studentBranch.trim(),
+            cgpa: CGPA.trim(),
             password: studentPassword,
         };
 
-        const existingStudents = JSON.parse(window.localStorage.getItem("registeredStudents") || "[]");
-        existingStudents.push(newStudent);
-        window.localStorage.setItem("registeredStudents", JSON.stringify(existingStudents));
+        onAddStudent(newStudent);
+        setSelectedStudent(newStudent);
 
         const successMessage = "Registration successful!";
         alert(successMessage);
@@ -73,6 +78,7 @@ function Register() {
         setCGPA("");
         setStudentPassword("");
         setStudentConfirmPassword("");
+        navigate("/students");
     }
 
     return (
@@ -128,7 +134,6 @@ function Register() {
                         value={studentPassword}
                         onChange={(event) => setStudentPassword(event.target.value)}
                     />
-                    <p>{studentPassword}</p>
                     <input
                         name="confirmPassword"
                         type="password"
@@ -136,10 +141,34 @@ function Register() {
                         value={studentConfirmPassword}
                         onChange={(event) => setStudentConfirmPassword(event.target.value)}
                     />
-                    <p>{studentConfirmPassword}</p>
                     <button type="submit">Register</button>
+                    <p className="auth-switch">
+                        <span
+                            style={{ color: "#2563eb", cursor: "pointer", textDecoration: "underline" }}
+                            onClick={onSwitchToLogin}
+                        >
+                            Already have an account?
+                        </span>
+                    </p>
                     {statusMessage && <p className="register-message">{statusMessage}</p>}
                 </form>
+                {students.length > 0 && (
+                    <Student
+                        students={students}
+                        onSelectStudent={setSelectedStudent}
+                    />
+                )}
+
+                {/* Selected student details */}
+                {selectedStudent && (
+                    <Student
+                        name={selectedStudent.name}
+                        roll={selectedStudent.roll || "N/A"}
+                        section={selectedStudent.section || "N/A"}
+                        age={selectedStudent.age || "N/A"}
+                        cgpa={selectedStudent.cgpa}
+                    />
+                )}
             </div>
         </div>
     );

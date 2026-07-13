@@ -1,15 +1,35 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./Dashboard.css";
+import Clock from "../Clock/clock";
 
-function Dashboard() {
+function Dashboard({ studentName = "Rahul", onAddStudent = () => {} }) {
+    const navigate = useNavigate();
     const [totalStudents, setTotalStudents] = useState(252);
     const [placedStudents, setPlacedStudents] = useState(50);
     const [companies, setCompanies] = useState(33);
     const [pendingStudents, setPendingStudents] = useState(40);
-    const [name, setName] = useState("Rahul");
+    const [name, setName] = useState(studentName);
+
+    useEffect(() => {
+        setName(studentName);
+    }, [studentName]);
+
+    useEffect(() => {
+       alert("Welcome admin");
+    }, []);
 
     function increaseTotalStudents() {
-        setTotalStudents(totalStudents + 1);
+        const newStudent = {
+            id: Date.now(),
+            name: `Student ${totalStudents + 1}`,
+            branch: "N/A",
+            email: `student${Date.now()}@example.com`,
+        };
+
+        onAddStudent(newStudent);
+        setTotalStudents((prev) => prev + 1);
+        navigate("/students");
     }
     function increasePlaced() {
         setPlacedStudents(placedStudents + 1);
@@ -30,6 +50,7 @@ function Dashboard() {
         <div className="dashboard-layout">
             <main className="card">
                 <h1>Welcome Back, {name}</h1>
+                <Clock /> 
                 <button onClick={changeName}>Change Name</button>
                 <div className="card">
                     <h2>{totalStudents}</h2>

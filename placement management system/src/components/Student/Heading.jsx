@@ -9,4 +9,5 @@ const Heading = function({name,year}){
     </>
   )
 };
-export default Heading;
+export default Heading; 
+

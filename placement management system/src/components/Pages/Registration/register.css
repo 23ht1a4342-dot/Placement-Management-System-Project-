@@ -9,7 +9,7 @@
 
 .register-card {
     width: 100%;
-    max-width: 420px;
+    max-width: 900px;
     background: white;
     padding: 30px;
     border-radius: 12px;
@@ -47,6 +47,33 @@
     background: #2563eb;
     color: white;
     cursor: pointer;
+}
+
+/* Students table responsiveness */
+.students-table {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.students-table table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.students-table th,
+.students-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+    word-break: break-word;
+    white-space: normal;
+}
+
+.student-details p {
+    margin: 6px 0;
 }
 
 

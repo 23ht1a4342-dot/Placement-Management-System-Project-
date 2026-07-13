@@ -182,3 +182,29 @@
     border-right-color: var(--border);
   }
 }
+.app {
+  display: flex;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  width: 220px;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+  background: #f8fafc;
+}
+
+.sidebar p {
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.sidebar p:hover {
+  color: blue;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}

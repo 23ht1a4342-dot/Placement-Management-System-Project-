@@ -1,16 +1,27 @@
+import { useNavigate } from "react-router-dom";
 import "./Sidebar.css";
 
 function Sidebar() {
+  const navigate = useNavigate();
+
+  const handleNavigate = (path) => {
+    navigate(path);
+  };
+
   return (
-    <div>
+    <aside className="sidebar">
       <h2>Sidebar</h2>
-      <li>dashboard</li>
-      <li>home</li>
-      <li>student details</li>
-      <li>marks</li>
-      <li>percentages</li>
-      <li>quiz</li>
-    </div>
+      <ul>
+        <li onClick={() => handleNavigate("/dashboard")}>Dashboard</li>
+        <li onClick={() => handleNavigate("/students")}>Students</li>
+        <li onClick={() => handleNavigate("/companies")}>Companies</li>
+        <li onClick={() => handleNavigate("/register")}>Register</li>
+        <li onClick={() => handleNavigate("/login")}>Login</li>
+        <li onClick={() => handleNavigate("/login")} className="logout-item">
+          Logout
+        </li>
+      </ul>
+    </aside>
   );
 }
 
