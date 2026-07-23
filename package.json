@@ -1,0 +1,14 @@
+{
+  "name": "crt-mern-stack",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix \"placement management system\" run dev",
+    "build": "npm --prefix \"placement management system\" run build",
+    "preview": "npm --prefix \"placement management system\" run preview"
+  },
+  "dependencies": {
+    "mongoose": "^9.7.4",
+    "react-icons": "^5.7.0",
+    "react-router-dom": "^7.18.1"
+  }
+}
