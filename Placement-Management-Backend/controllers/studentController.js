@@ -1,5 +1,5 @@
 import mongoose from "mongoose";
-import Student from "../Models/Student.js";
+import Student from "../models/Student.js";
 
 export async function getStudents(req, res) {
   try{
