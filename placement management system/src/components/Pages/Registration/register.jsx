@@ -2,9 +2,11 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Student from "../../Student/student";
 import "./register.css";
+import api from "../../../api/api.js";
 
 function Register({ students, onAddStudent, onSwitchToLogin }) {
     const navigate = useNavigate();
+
     const [studentName, setStudentName] = useState("");
     const [studentEmail, setStudentEmail] = useState("");
     const [studentPhone, setStudentPhone] = useState("");
@@ -12,146 +14,226 @@ function Register({ students, onAddStudent, onSwitchToLogin }) {
     const [CGPA, setCGPA] = useState("");
     const [studentPassword, setStudentPassword] = useState("");
     const [studentConfirmPassword, setStudentConfirmPassword] = useState("");
+    const [studentImage, setStudentImage] = useState(null);
+
     const [statusMessage, setStatusMessage] = useState("");
+    const [isRegistering, setIsRegistering] = useState(false);
+
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const [selectedStudent, setSelectedStudent] = useState(null);
 
-    function handleSubmit(event) {
+    async function registerStudent(event) {
         event.preventDefault();
-
-        const missingFields = [];
-        if (!studentName.trim()) missingFields.push("Name");
-        if (!studentEmail.trim()) missingFields.push("Email");
-        if (!studentPhone.trim()) missingFields.push("Phone Number");
-        if (!studentBranch.trim()) missingFields.push("Branch");
-        if (!CGPA.trim()) missingFields.push("CGPA");
-        if (!studentPassword) missingFields.push("Password");
-        if (!studentConfirmPassword) missingFields.push("Confirm Password");
-
-        if (missingFields.length > 0) {
-            const message = `Please fill in: ${missingFields.join(", ")}`;
-            alert(message);
-            setStatusMessage(message);
+        if (isRegistering) {
             return;
         }
-        
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail)) {
-            const message = "Please enter a valid email address.";
-            alert(message);
-            setStatusMessage(message);
+        if (
+            !studentName ||
+            !studentEmail ||
+            !studentPhone ||
+            !studentBranch ||
+            !CGPA
+        ) {
+            setStatusMessage("Please fill all fields.");
             return;
         }
 
         if (studentPassword !== studentConfirmPassword) {
-            const message = "Passwords do not match. Please enter the same password in both fields.";
-            alert(message);
-            setStatusMessage(message);
+            setStatusMessage("Passwords do not match.");
             return;
         }
-        const emailpattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailpattern.test(studentEmail)) {
-            const message = "Please enter a valid email address.";
-            alert(message);
-            setStatusMessage(message);
-            return;
+
+        setIsRegistering(true);
+        setStatusMessage("Registering...");
+
+        const formData = new FormData();
+
+        formData.append("studentName", studentName.trim());
+        formData.append("email", studentEmail.trim().toLowerCase());
+        formData.append("phone", studentPhone.trim());
+        formData.append("branch", studentBranch.trim().toUpperCase());
+        formData.append("cgpa", CGPA);
+
+        if (studentImage) {
+            formData.append("image", studentImage);
         }
-        const newStudent = {
-            id: Date.now(),
-            name: studentName.trim(),
-            email: studentEmail.trim(),
-            phone: studentPhone.trim(),
-            branch: studentBranch.trim(),
-            cgpa: CGPA.trim(),
-            password: studentPassword,
-        };
+        for (const pair of formData.entries()) {
+            console.log(pair[0], pair[1]);
+        }
+        try {
+            const response = await api.post("/students",formData);
+            if (onAddStudent) {
+                onAddStudent(response.data.student);
+            }
+            setStatusMessage("Student registered successfully.");
 
-        onAddStudent(newStudent);
-        setSelectedStudent(newStudent);
+            setStudentName("");
+            setStudentEmail("");
+            setStudentPhone("");
+            setStudentBranch("");
+            setCGPA("");
+            setStudentPassword("");
+            setStudentConfirmPassword("");
+            setStudentImage(null);
 
-        const successMessage = "Registration successful!";
-        alert(successMessage);
-        setStatusMessage(successMessage);
-        setStudentName("");
-        setStudentEmail("");
-        setStudentPhone("");
-        setStudentBranch("");
-        setCGPA("");
-        setStudentPassword("");
-        setStudentConfirmPassword("");
-        navigate("/students");
+            navigate("/students");
+        } catch (error) {
+            const message =
+                error.response?.data?.message ||
+                "Registration failed.";
+
+            setStatusMessage(message);
+        } finally {
+            setIsRegistering(false);
+        }
     }
 
     return (
         <div className="register-page">
             <div className="register-card">
+
                 <h2>Placement Management System</h2>
                 <h1>Registration Page</h1>
-                <form onSubmit={handleSubmit}>
+
+                <form onSubmit={registerStudent}>
+
                     <input
-                        name="name"
                         type="text"
-                        placeholder="Enter userName"
+                        placeholder="Student Name"
                         value={studentName}
-                        onChange={(event) => setStudentName(event.target.value)}
+                        onChange={(event) =>
+                            setStudentName(event.target.value)
+                        }
                     />
-                    <p>{studentName}</p>
+
                     <input
-                        name="email"
                         type="email"
                         placeholder="Email"
                         value={studentEmail}
-                        onChange={(event) => setStudentEmail(event.target.value)}
+                        onChange={(event) =>
+                            setStudentEmail(event.target.value)
+                        }
                     />
-                    <p>{studentEmail}</p>
+
                     <input
-                        name="phone"
                         type="text"
                         placeholder="Phone Number"
                         value={studentPhone}
-                        onChange={(event) => setStudentPhone(event.target.value)}
+                        onChange={(event) =>
+                            setStudentPhone(event.target.value)
+                        }
                     />
-                    <p>{studentPhone}</p>
+
                     <input
-                        name="branch"
                         type="text"
                         placeholder="Branch"
                         value={studentBranch}
-                        onChange={(event) => setStudentBranch(event.target.value)}
+                        onChange={(event) =>
+                            setStudentBranch(event.target.value)
+                        }
                     />
-                    <p>{studentBranch}</p>
+
                     <input
-                        name="cgpa"
-                        type="text"
+                        type="number"
                         placeholder="CGPA"
                         value={CGPA}
-                        onChange={(event) => setCGPA(event.target.value)}
+                        onChange={(event) =>
+                            setCGPA(event.target.value)
+                        }
                     />
-                    <p>{CGPA}</p>
+
                     <input
-                        name="password"
-                        type="password"
-                        placeholder="Password"
-                        value={studentPassword}
-                        onChange={(event) => setStudentPassword(event.target.value)}
+                        type="file"
+                        accept="image/*"
+                        onChange={(event) =>
+                            setStudentImage(event.target.files[0])
+                        }
                     />
-                    <input
-                        name="confirmPassword"
-                        type="password"
-                        placeholder="Confirm Password"
-                        value={studentConfirmPassword}
-                        onChange={(event) => setStudentConfirmPassword(event.target.value)}
-                    />
-                    <button type="submit">Register</button>
+
+                    <div className="password-field">
+                        <input
+                            type={showPassword ? "text" : "password"}
+                            placeholder="Password"
+                            value={studentPassword}
+                            onChange={(event) =>
+                                setStudentPassword(event.target.value)
+                            }
+                        />
+
+                        <button
+                            type="button"
+                            className="password-toggle"
+                            onClick={() =>
+                                setShowPassword(!showPassword)
+                            }
+                        >
+                            {showPassword ? "Hide" : "Show"}
+                        </button>
+                    </div>
+
+                    <div className="password-field">
+                        <input
+                            type={
+                                showConfirmPassword
+                                    ? "text"
+                                    : "password"
+                            }
+                            placeholder="Confirm Password"
+                            value={studentConfirmPassword}
+                            onChange={(event) =>
+                                setStudentConfirmPassword(
+                                    event.target.value
+                                )
+                            }
+                        />
+
+                        <button
+                            type="button"
+                            className="password-toggle"
+                            onClick={() =>
+                                setShowConfirmPassword(
+                                    !showConfirmPassword
+                                )
+                            }
+                        >
+                            {showConfirmPassword
+                                ? "Hide"
+                                : "Show"}
+                        </button>
+                    </div>
+
+                    <button
+                        type="submit"
+                        disabled={isRegistering}
+                    >
+                        {isRegistering
+                            ? "Registering..."
+                            : "Register Student"}
+                    </button>
+
                     <p className="auth-switch">
                         <span
-                            style={{ color: "#2563eb", cursor: "pointer", textDecoration: "underline" }}
+                            style={{
+                                color: "#2563eb",
+                                cursor: "pointer",
+                                textDecoration: "underline",
+                            }}
                             onClick={onSwitchToLogin}
                         >
                             Already have an account?
                         </span>
                     </p>
-                    {statusMessage && <p className="register-message">{statusMessage}</p>}
+
+                    {statusMessage && (
+                        <p className="register-message">
+                            {statusMessage}
+                        </p>
+                    )}
+
                 </form>
+
                 {students.length > 0 && (
                     <Student
                         students={students}
@@ -159,18 +241,17 @@ function Register({ students, onAddStudent, onSwitchToLogin }) {
                     />
                 )}
 
-                {/* Selected student details */}
                 {selectedStudent && (
                     <Student
-                        name={selectedStudent.name}
-                        roll={selectedStudent.roll || "N/A"}
-                        section={selectedStudent.section || "N/A"}
-                        age={selectedStudent.age || "N/A"}
+                        name={selectedStudent.studentName}
+                        roll={selectedStudent.studentId}
                         cgpa={selectedStudent.cgpa}
                     />
                 )}
+
             </div>
         </div>
     );
 }
+
 export default Register;

@@ -49,6 +49,23 @@
     cursor: pointer;
 }
 
+.password-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.password-field input {
+    flex: 1;
+}
+
+.password-toggle {
+    padding: 10px 12px;
+    background: #e2e8f0;
+    color: #0f172a;
+    white-space: nowrap;
+}
+
 /* Students table responsiveness */
 .students-table {
     width: 100%;
