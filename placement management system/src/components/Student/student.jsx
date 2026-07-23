@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useLocation } from "react-router-dom";
 import "./student.css";
+import api from "../../api/api.js";
 
 function Student({
   name = "Unknown",
@@ -11,31 +12,63 @@ function Student({
   students: initialStudents = [],
   onSelectStudent = () => {},
   onAddStudent = () => {},
+  onDeleteStudent = () => {},
 }) {
   const navigate = useNavigate();
   const { studentId } = useParams();
   const [showForm, setShowForm] = useState(false);
-  const [newStudent, setNewStudent] = useState({ id: "", name: "", branch: "", email: "", cgpa: "" });
-  const [students,setStudents] = useState(initialStudents);
-  const[loading,setLoading] = useState(true);
-  useEffect(() => {
-  setTimeout(() => {
-    setStudents([
-      {
-        id: 1,
-        name: "Rahul",
-        email: "rahul@example.com",
-        branch: "CSE",
-        cgpa: "8.5",
-      },
-    ]);
+  const [newStudent, setNewStudent] = useState({ id: "", name: "", branch: "", email: "", phone: "", cgpa: "" });
+  const [students, setStudents] = useState(initialStudents);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 5;
+  const [sortField, setSortField] = useState("studentName");
+  const [order, setOrder] = useState("asc");
+  const token = localStorage.getItem("token");
 
+  async function fetchStudents(pageNumber = 1) {
+  try {
+    setLoading(true);
+    const response = await api.get(
+      `/students?page=${pageNumber}&limit=${limit}&sort=${sortField}&order=${order}`,
+      {
+        headers:{
+          Authorization: `Bearer ${token}`
+        }
+      }
+    );
+    setStudents(response.data.students);
+    setPage(response.data.page ?? pageNumber);
+    setTotalPages(response.data.totalPages);
+  } catch (error) {
+    console.log(error);
+  } finally {
     setLoading(false);
-  }, 2000);
-}, []);
- if (loading) {
-    return <h2>Loading...</h2>;
   }
+}
+async function searchStudents(value){
+  try {
+    setLoading(true);
+    const response = await api.get(`/students/search?query=${value}`);
+    setStudents(response.data.students);
+  } catch (error) {
+    console.log(error);
+  } finally {
+    setLoading(false);
+  }
+}
+useEffect(() => {
+  fetchStudents(page);
+}, [page]);
+
+  useEffect(() => {
+    if (Array.isArray(initialStudents) && initialStudents.length > 0) {
+      setStudents(initialStudents);
+    }
+  }, [initialStudents]);
+
   const handleChange = (event) => {
     const { name, value } = event.target;
     setNewStudent((prev) => ({ ...prev, [name]: value }));
@@ -49,18 +82,82 @@ function Student({
     }
 
     onAddStudent({
-      id: Date.now(),
+      id: students.length + 1,
       name: newStudent.name.trim(),
       branch: newStudent.branch.trim() || "N/A",
       email: newStudent.email.trim(),
+      phone: newStudent.phone.trim(),
       cgpa: newStudent.cgpa.trim() || "N/A",
     });
 
-    setNewStudent({ id: "", name: "", branch: "", email: "", cgpa: "" });
+    setNewStudent({ id: "", name: "", branch: "", email: "", phone: "", cgpa: "" });
     setShowForm(false);
   };
 
-  const selectedStudent = students.find((student) => String(student.id) === String(studentId));
+  const selectedStudent = students.find((student) => {
+    const studentKey = String(student._id || student.id || student.studentId || "");
+    const routeKey = String(studentId || "");
+    return (
+      studentKey === routeKey ||
+      String(student.studentId || "") === routeKey ||
+      String(student._id || "") === routeKey ||
+      String(student.id || "") === routeKey
+    );
+  });
+
+  async function handleSearchSubmit(event){
+  event.preventDefault();
+
+  if (!searchTerm.trim()) {
+    setPage(1);
+    await fetchStudents(1);
+    return;
+  }
+  await searchStudents(searchTerm);
+}
+  async function deleteStudent(id) {
+    try {
+      const response = await api.delete(`/students/${id}`);
+      if (response?.data?.success) {
+        alert("Student deleted successfully");
+        await fetchStudents();
+        navigate("/students");
+      }
+    } catch (error) {
+      console.log(error);
+      alert("Delete failed");
+    }
+  }
+
+  async function updateStudent(id, updatedData) {
+    try {
+      await api.put(`/students/${id}`, updatedData);
+      fetchStudents();
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
+  const handleDeleteStudent = async (event, selectedStudent_id) => {
+    event.preventDefault();
+    event.stopPropagation();
+    await deleteStudent(selectedStudent_id);
+  };
+
+  const handleUpdateStudent = async (event, selectedStudent_id, updatedData) => {
+    event.preventDefault();
+    event.stopPropagation();
+    await updateStudent(selectedStudent_id, updatedData);
+  };
+
+  if (loading) {
+    return (
+      <div className="student-card">
+        <h2>Loading...</h2>
+        <p>Please wait while the student data is loading.</p>
+      </div>
+    );
+  }
 
   if (studentId && selectedStudent) {
     return (
@@ -68,13 +165,16 @@ function Student({
         <h2>Student Details</h2>
         <div className="student-info">
           <p>
-            <strong>ID:</strong> {selectedStudent.id}
+            <strong>ID:</strong> {selectedStudent.id || selectedStudent.studentId || selectedStudent._id}
           </p>
           <p>
-            <strong>Name:</strong> {selectedStudent.name || "Unknown"}
+            <strong>Name:</strong> {selectedStudent.studentName || selectedStudent.name || "Unknown"}
           </p>
           <p>
             <strong>Email:</strong> {selectedStudent.email || selectedStudent.mail || "N/A"}
+          </p>
+          <p>
+            <strong>Phone:</strong> {selectedStudent.phone || "N/A"}
           </p>
           <p>
             <strong>Branch:</strong> {selectedStudent.branch || "N/A"}
@@ -83,9 +183,18 @@ function Student({
             <strong>CGPA:</strong> {selectedStudent.cgpa || "N/A"}
           </p>
         </div>
-        <button type="button" className="student-form-button" onClick={() => navigate("/students")}>
-          Back to Students
-        </button>
+        <div className="student-action-group">
+          <button type="button" className="student-form-button" onClick={() => navigate("/students")}>
+            Back to Students
+          </button>
+          <button
+            type="button"
+            className="student-delete-button"
+            onClick={(event) => handleDeleteStudent(event, selectedStudent.studentId || selectedStudent._id || selectedStudent.id)}
+          >
+            Delete
+          </button>
+        </div>
       </div>
     );
   }
@@ -98,6 +207,15 @@ function Student({
         <button type="button" className="student-form-button" onClick={() => navigate("/register")}>
           Add Student
         </button>
+
+        <form onSubmit={handleSearchSubmit}>
+          <input
+            type="text"
+            placeholder="Searching student..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+        </form>
 
         {showForm && (
           <form className="student-form" onSubmit={handleAddStudent}>
@@ -124,6 +242,13 @@ function Student({
             />
             <input
               type="text"
+              name="phone"
+              placeholder="Phone"
+              value={newStudent.phone}
+              onChange={handleChange}
+            />
+            <input
+              type="text"
               name="cgpa"
               placeholder="CGPA"
               value={newStudent.cgpa}
@@ -137,22 +262,34 @@ function Student({
           <table className="student-table">
             <thead>
               <tr>
+                <th>Image</th>
                 <th>Name</th>
                 <th>Email</th>
+                <th>Phone</th>
                 <th>Branch</th>
                 <th>CGPA</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody>
-              {students.map((student, index) => (
+              {students.map((student, index) => {
+                const studentKey = student.studentId || student._id || student.id || "";
+
+                return (
                 <tr
                   key={student.id ?? student.email ?? student.mail ?? index}
                   onClick={() => onSelectStudent(student)}
                 >
+                   <td>
+                   <img
+                     src={`http://localhost:5000/uploads/${student.image}`}
+                     alt={student.studentName}
+                     className="student-image"
+                   />
+                   </td>
                   <td>
                     <div className="student-table-cell">
-                      <strong>{student.name || "Unknown"}</strong>
+                      <strong>{student.studentName || student.name || "Unknown"}</strong>
                     </div>
                   </td>
                   <td>
@@ -161,26 +298,86 @@ function Student({
                     </div>
                   </td>
                   <td>
+                    <div className="student-table-cell">{student.phone || "N/A"}</div>
+                  </td>
+                  <td>
                     <div className="student-table-cell">{student.branch || "N/A"}</div>
                   </td>
                   <td>
                     <div className="student-table-cell">{student.cgpa || "N/A"}</div>
                   </td>
                   <td>
-                    <div className="student-table-cell">
+                    <div className="student-table-cell student-action-group">
                       <Link
-                        to={`/students/${student.id}`}
+                        to={`/students/${studentKey}`}
                         className="student-view-button"
                         onClick={(event) => event.stopPropagation()}
+                     >
+                      View
+                    </Link>
+
+                    <Link
+                      to={`/students/edit/${studentKey}`}
+                      className="student-view-button"
+                      onClick={(event) => event.stopPropagation()}
+                   >
+                    Edit
+                  </Link>
+                      <button
+                        type="button"
+                        className="student-delete-button"
+                        onClick={(event) => handleDeleteStudent(event, studentKey)}
                       >
-                        View
-                      </Link>
+                        Delete
+                      </button>
                     </div>
                   </td>
                 </tr>
-              ))}
+                );
+              })}
             </tbody>
           </table>
+          <div className="pagination">
+            <button
+              type="button"
+              onClick={() => setPage(page - 1)}
+              disabled={page === 1}
+            >
+              Previous
+            </button>
+
+            <span>
+              {" "}Page {page} of {totalPages} {""}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setPage(page + 1)}
+              disabled={page === totalPages}
+            >
+              Next
+            </button>
+            <select value={sortField}
+            onChange={(e)=>{
+                setSortField(e.target.value);
+                fetchStudents(1);
+            }}            
+            > 
+              <option value="studentName">Student Name</option>
+              <option value="cgpa">CGPA</option>
+              <option value="branch">Branch</option>
+            </select>
+            order dropdown 
+            <select
+            value={order}
+            onChange={(e)=>{
+                setOrder(e.target.value);
+                fetchStudents(1);
+            }}>
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+          </div>
         </div>
       </div>
     );

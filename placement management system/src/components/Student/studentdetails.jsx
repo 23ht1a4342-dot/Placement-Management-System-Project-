@@ -1,13 +1,21 @@
-function Student(props) {
+function Student({
+  studentName,
+  studentId,
+  branch,
+  email,
+  phone,
+  cgpa,
+}) {
   return (
     <div>
       <h2>Student Details</h2>
 
-      <p>Name: {props.name}</p>
-      <p>Roll No: {props.roll}</p>
-      <p>Section: {props.section}</p>
-      <p>Age: {props.age}</p>
-      <p>CGPA: {props.cgp}</p>
+      <p>Name: {studentName}</p>
+      <p>Student ID: {studentId}</p>
+      <p>Branch: {branch}</p>
+      <p>Email: {email}</p>
+      <p>Phone: {phone}</p>
+      <p>CGPA: {cgpa}</p>
     </div>
   );
 }
