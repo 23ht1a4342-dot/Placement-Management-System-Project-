@@ -21,10 +21,10 @@ function Dashboard({ studentName = "Rahul", onAddStudent = () => {} }) {
 
     function increaseTotalStudents() {
         const newStudent = {
-            id: Date.now(),
+            id: totalStudents + 1,
             name: `Student ${totalStudents + 1}`,
             branch: "N/A",
-            email: `student${Date.now()}@example.com`,
+            email: `student${totalStudents + 1}@example.com`,
         };
 
         onAddStudent(newStudent);
@@ -43,13 +43,27 @@ function Dashboard({ studentName = "Rahul", onAddStudent = () => {} }) {
     function changeName() {
         setName("Pujitha");
     };
+    function handleLogout() {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/login");
+    }
+    useEffect(()=>{
+        const token = localStorage.getItem("token");
+        if(!token){
+            navigate("/login");
+        }
+        }, [navigate]); 
     function resetStudent(){
         setTotalStudents(250);
     }
     return (
         <div className="dashboard-layout">
             <main className="card">
-                <h1>Welcome Back, {name}</h1>
+                <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
+                    <h1>Welcome Back, {name}</h1>
+                    <button onClick={handleLogout} style={{padding: '6px 10px'}}>Logout</button>
+                </div>
                 <Clock /> 
                 <button onClick={changeName}>Change Name</button>
                 <div className="card">

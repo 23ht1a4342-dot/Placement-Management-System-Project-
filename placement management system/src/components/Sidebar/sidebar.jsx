@@ -8,6 +8,12 @@ function Sidebar() {
     navigate(path);
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    navigate("/login");
+  };
+
   return (
     <aside className="sidebar">
       <h2>Sidebar</h2>
@@ -17,7 +23,7 @@ function Sidebar() {
         <li onClick={() => handleNavigate("/companies")}>Companies</li>
         <li onClick={() => handleNavigate("/register")}>Register</li>
         <li onClick={() => handleNavigate("/login")}>Login</li>
-        <li onClick={() => handleNavigate("/login")} className="logout-item">
+        <li onClick={handleLogout} className="logout-item">
           Logout
         </li>
       </ul>
