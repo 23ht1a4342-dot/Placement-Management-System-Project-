@@ -1,16 +1,705 @@
-Two way data binding?
-      user types
-         | 
-      Input box 
-         | 
-      On change
-        |
-      React state
-        |
-      value
-        |
-      Input box updated 
+CRA----create react App
+many people creates projects with CRA
+->slow hot reloading
+->uneccessary configuration
+->slow startup
+->difficult configuration
+#command
+npx create-react -app my-app
 
-    Data moves
-    input -->state 
-    state -->input two way data binding
+
+//Vite-->
+1.extremely fast
+2.HMR -->HOT module Replacement
+
+                ctrl+s
+                   |
+                browser updates immediately
+                    |
+                no full page reloading
+3.Lightweight:
+only essential packages will be installed so it is called Lightweight
+4.Modern technologies:
+uses ES Modules during development 
+5.Easy configuration
+
+Dashboard:
+<h1>250/h1> -->static
+250 students....might
+    /          \
+    Increase    decrease
+javascript knows
+butreact doesnt know
+react get to know that the data changed
+-->state
+
+real world problem:
+Facebook likes--100
+        |
+    if someone likes it
+        |
+        101(react state)
+what is state?
+State is a buil-in react object that stores the data which can change over time
+when the state changes,react automatically updates the UI
+
+->Variable changes
+    |
+    but react doesnt know
+    |
+    solution:
+    |
+    state
+     |
+     react re-renders
+     |
+     UI updates
+state changes:
+    ||
+    react dectects
+    ||
+    components re-renders
+    |
+    new displayed
+heart of react 
+
+what is hook?
+A hook is a special react function that allows functional component 
+to use react feactures
+
+-->useState is a hook used to create and manage 
+state inside a functional components
+
+import{useState} from "react"
+
+syntax of useState:
+const [state,setState] = useState(initial value)//250
+        |           |
+    current value   it is a function to update value
+    
+    //Tv
+state = 20
+setState = 21 22 23
+
+Events:action performed by the user
+1.clicking a button
+2.typing in a text box
+3.submitting a form 
+4.hovering on a element
+5.pressing a key
+
+react --event handlers
+
+common react Events
+1.onclick-->ButtonClicks
+2.onChange-->input value changes
+3.onSubmit-->form submission
+4.onMouseEnter-->Mouse enters an element
+5.on Mouseleave-->mouse leaves the element
+onkeyDown-->key pressed
+onKeyUp-->key is released
+
+Controlled components?
+is a form elements whose values is controlled by react state.
+
+Two way data Binding?
+    user types
+        |
+     Input box
+        |
+    onChange
+        |
+    react state
+        |
+        value
+        |
+    Input box updated
+
+Data Moves:
+input-->state
+state-->input two way data binding 
+
+Instagram:
+
+         Login Page
+         /        \
+      success     Failure
+         /          \
+       Home       Login Page(again enter the same thing)
+
+Ternary Operator:
+const age = 22
+age>18 ? "Eligible" : "Not eligible"
+
+isLoggedIn ? "Welcome back" : "Please login again"
+Register.jsx -- registration form and table
+     /declare arr                \ 
+   Register.jsx                StudentTable.jsx 
+       |                           | 
+    array[]-------->            array[]
+        \         /   
+        App.jsx   --- array [declared] 
+          | 
+        props
+
+what is routing?
+routing is a process of displaying different pages 
+based on the URL without refreshing the entire
+application
+
+SPA --->Single Page application 
+
+How many HTML pages does react load?
+index.html 
+
+react components 
+1.login 
+2.Register 
+3.Dashboard 
+
+one HTML page 
+Many components 
+
+MPA -->Multi Page application 
+
+home.html 
+index.html 
+profile.html   Every Page --Loads 
+
+What is react router?
+It is a library that enables navigations 
+between the pages without reloading the browser 
+
+React --- No built in routing 
+
+We install -- react-router-dom 
+
+npm install react-router-dom 
+npm-list-react-router-dom for version
+
+Routes--hook 
+are a collection of all the url paths
+in your application 
+
+link is a react router component used to 
+navigate between pages without 
+refreshing the browser
+
+Morning:
+separation of table --component 
+React-router-dom --installation 
+main.jsx --> wrapping of app 
+link,navlink,routes,route 
+
+useNavigate,useParams 
+
+useEffect:
+This is a react hook.
+
+example scenario:
+Instagram 
+-->Posts load 
+-->stories loaded
+-->Notifications 
+
+Email:
+Loads the mails.
+
+Open college websites
+->attendance Loads 
+-> marks loaded 
+
+automatically---use Effect 
+
+useEffect() is a react hook used to perform 
+side effects after a component renders 
+                (or)
+useEffect() automatically runs the code 
+when the component is loaded 
+
+Component LifeCycle:
+                 
+                 Human--->Death
+                 /    \ 
+                Birth  Life 
+    |
+  unmount <- React -->Mount
+               |
+             Update 
+
+   Mount:first time the component appears 
+   Example: Dasboard Opens 
+
+   update:state changes 
+   Example:adding a student 
+
+   unmount:component removed 
+   Example:Logout
+   dashboard dissappears 
+
+Dependency array:
+based on dependency array useEffect is done 
+
+Case1:
+useEffect(()=>{
+    console.log("Running")
+});
+
+-->runs at every render(if array not used)
+
+case2:
+useEffect(()=>{
+    console.log("Running")
+}[]);
+runs only once 
+
+case3:
+useEffect(()=>{
+    console.log("Running")
+}[count]); 
+
+When the count,variable is changed automatically useEffect will be loaded 
+Example:Time 
+UI automatically loads the particular time 
+
+    Login 
+      | 
+    Dashboard Opens 
+      | 
+    Mounted 
+      | 
+    students registered 
+      | 
+    Updated 
+      | 
+    Logout 
+
+Local Storage:
+browsers feature that store data permanently 
+until it is removed 
+
+1.Saves data
+ localStorage.setItem("isLoggedIn","true")
+                           |         | 
+                          key       value 
+
+2.Read Data:
+localStorage.getItem("isLoggedIn") 
+                     
+3.Remove Data:
+localStorage.removeItem("isLoggedIn") 
+
+4.clear EveryThing:
+localStorage.clear() 
+
+JSON.stringfy -- converts js objects 
+js strings 
+
+C R U D 
+Create -- register.jsx 
+Read -- getItems 
+Update -- editing ** afternoon 
+Delete -- already done(deleteStudent) 
+
+search bar also 
+
+
+/welcome to Backend
+
+1.Controllers-->Business logic 
+             (what happens when API is called)
+2.MOdels -->Database schemas(MongoDB models)
+3.rotes-->API endpoints 
+4.config-->Database configurations 
+5.middleware-->Authentications,logging,error handling 
+9.server.js-->Entry point of your Backend  
+
+
+Placement application:
+                  frontend(React) 
+                       | 
+                   REST API 
+                       | 
+                   Backend(Node+Express) 
+                       | 
+                   MongoDB database 
+JSON Format:
+Javascript Object Notations 
+Standard Format for exchanging the data 
+between FrontEnd and BackEnd 
+
+why backend?
+
+Placements ----> localStorage(store data)
+                      | 
+                 Available on your browser 
+                      | 
+                 If i need the same data?   Problem??
+                                               | 
+                                            Centralized Server (Backend)
+                                               | 
+                                            Placement(My) --> your sys 
+                                               | 
+                                            serves all the system 
+
+Node.js--RTE(runtime environment) 
+will give you the flexibility to run js 
+outside the browser 
+
+why node?
+Not Python, java?? 
+
+Advantages:
+1.same language across frontend and backend 
+2.Fast Execution --HMR 
+3.Huge npm Ecosystem 
+4.Lightweight 
+5.Excellent for API's 
+6.Non-Blocking Architecture 
+
+->node server.js 
+chromes's v8 engine 
+               Javascript 
+                   | 
+                v8 Engine 
+                   | 
+                Machine Language 
+                   | 
+                  CPU 
+
+Event Loop:
+students--Login  (3 sec) 
+
+should entire application stops?
+
+          No 
+
+Non Blocking--Node
+   while students are waiting for 3 sec 
+                | 
+   remaining students can use the application 
+
+
+Common js vs module 
+    |          |
+  Old js     Es Module 
+             import React from "react"
+
+//You may occur to use this
+const React = require("react") 
+
+what is express?
+Express.js is a lightweight framework 
+built on top of node.js 
+            or 
+ Express makes it easy to build webservers and 
+ RestAPI's 
+
+Placements:
+Login API 
+student API 
+Company API 
+
+node.js ---technically yes (very critical) 
+express: 
+1.simple
+2.Fast 
+3.Minimal 
+4.Easy Routing 
+5.Middleware support 
+6.REST API frndly 
+
+React:
+<Routes>
+<Route path="/home"
+element={dashboard/>}
+/>
+</Routes>
+
+Routes:tells express what should happen 
+when a particular url is requested 
+
+                         React 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                         React 
+                           | 
+                         json 
+                           | 
+                         Express.json()
+                           | 
+                         js object
+
+what is REST API?
+REST--Representational State Transfer
+collection of url's that allows the frontend and 
+backend to communicate 
+
+Example:
+        React 
+          | 
+        GET /students 
+          | 
+        Express 
+          | 
+        students 
+
+Database:Organized collection of data that can be stored,
+retrived,updated,deleted whenever it is required
+                   Or
+        permanent storage for application
+
+we already local storages,
+arrays,
+Why database?
+--->large amount of data
+1.permanent storage
+2.Fast searching
+3.Data security
+4.Backup
+5.Multiuser support
+6.Scalability 
+
+                2 Types 
+                /     \ 
+              SQL     NoSQL 
+SQL:rows and columns
+data stores in a tabular format 
+Example:
+1.MySQL
+2.Oracle
+3.PostgreSQL 
+
+NoSQL:stores data in a document format 
+document:
+json
+{
+  "id":100,
+  "Name":"Pujitha"   --->field 
+}
+Example:
+1.MongoDB 
+2.Firebase 
+3.couchDB
+
+SQL: query language
+
+create database;
+      |
+   use database 
+      |
+   create table 
+     | 
+   adding the data (Insert)
+   DDL and DML commands
+
+   NoSQL:MongoDB
+        create DB 
+          | 
+        collection 
+          | 
+        document 
+          | 
+        fields
+
+SQL                NoSQL 
+Tables  ---->     Collections 
+Rows   ----->     documents 
+fixed schema -->  flexible schema 
+Relational  --->  non Relational 
+Joins      ---->  Embedded documents 
+MySQL      -----> MongoDB 
+
+MongoDB:
+is an NoSQL document oriented database 
+                 or 
+  stores data in json-like documents 
+
+advantages?
+1.Easy 
+2.flexible 
+3.JSON Based 
+4.Fast 
+5.Scalable 
+6.Perfect for Javascript 
+
+
+                      MongoDB 
+                      /     \ 
+                compass     Atlas 
+                |     |       | 
+                GUI local   Cloud platform 
+
+Mongoose:is an ODM(Object Data Modelling)
+library that connects Node.js applications
+with mongodb 
+            or 
+  Mongoose connects express and mongodb 
+
+             React 
+               | 
+             Express:handle the request 
+               | 
+             Mongoose:helps both to communicate
+               | 
+             Mongodb Atlas 
+
+schemas : a schema defines the sturcture 
+of documents inside the collection 
+
+
+
+Frontend---- backend----- MongoDB 
+                            | 
+  download all X ---      1000 records
+  we can search the data that we require 
+  downloading all the data 
+
+solution:   
+               React 
+                | 
+                keyword(searched in backend)
+                |
+                backend 
+
+  Example: Rahul 
+ React ----> Rahul(keyword)  ----->backend ----> MongoDB 
+                                                   | 
+                                    React    --   Only matching student 
+
+  Query Parameters:
+
+  http://localhost:5000/students/search?q=rahul (or) ${name} 
+
+
+  students/search  --> endpoint 
+  search?q=rahul  --> query parameters 
+
+  why? 
+  1.searching 
+  2.Filtering 
+  3.Sorting 
+  4.Pagination 
+
+  object-- "i" -- it ignores lowercase and uppercase
+
+  pagination: 
+
+
+
+
+                  By downloading all 
+            
+          page 1 ---> 10 parameters 
+          page 2 ---> Next 10 students 
+          page 3 ---> Next 10 students 
+Query parameters:
+http:localhost:8000/students?page=1&limit=10 
+
+/students --- endpoint 
+?page=1&limit=10 ---> query parameter 
+?page=2&limit=10 ---> 
+
+Skip:
+
+user ----> page 1  -- 10 
+user ----> page 2 ---> next 10-20
+user ----> page 3 ---> next 20-30
+           Skip        next 30-40 
+user ----> page 5 ---> next 40-50 
+
+const skip = (page-1)*limit ;
+
+Sorting:          asc   dsc 
+Mongodb uses ----> 1,    -1 
+
+Placements: CGPA (sort the students) 
+sort: 
+
+https:localhost:8000/students?page=1&limit=10&sort=cgpa&order=dsc 
+
+?page=${page}
+&limit=${limit}
+&sort=${options}
+&order=dsc  
+
+Multer:
+is a express middleware used to handle multipart/form data 
+
+form: name,branch,cgpa,rollno     --> text 
+      Profile picture ---> image 
+
+      how express will receive image 
+      loading of static data on webpage 
+
+Express:
+1.Name,
+2.Phoneno
+3.text 
+
+images,PDF's,resume uploads,excel upload 
+
+images cannot be sent in json format 
+
+
+JWI ---> JSon Web Token 
+
+user---> login 
+
+
+user -- req to server (login) 
+          | 
+        JwT generate 
+          |
+        Browser stores JWT 
+          |
+      server recognises the user by JWT tokens
+
+why do we need JWT midleware?
+1.is userlogged In 
+2.Has the token is expired ?
+3.Is the token is genuine ?
+                   Request 
+                     | 
+                   Middleware 
+                     | 
+                   Controller 
+                     | 
+                   Response 
+
+      User Login 
+         | 
+      Jwt generate 
+        | 
+      stored in react 
+         |
+    Every API request(authorization header)
+         |
+      Middleware 
+         |
+      Verify jwt 
+         |
+      Allow access
